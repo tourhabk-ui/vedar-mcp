@@ -9,7 +9,7 @@ Remote [Model Context Protocol](https://modelcontextprotocol.io) server of **[Ve
 - **Auth:** none
 - **Docs:** https://vedarai.ru/mcp
 
-Lookup tools are read-only. The request tools (`create_*`, `request_charter`) only send a request that a human manager/operator confirms by phone — there is no payment through the platform, and personal data is sent only with the traveller's explicit consent (`consent: true`). `change_request` cancels a tour request or moves it to another date by its key, only when the person asks.
+Lookup tools are read-only. The request tools (`create_*`, `request_charter`) only send a request that a human manager/operator confirms by phone — there is no payment through the platform, and personal data is sent only with the traveller's explicit consent (`consent: true`). `change_request` only returns a Vedar link: the person confirms there the cancellation or move of a tour request, and only when they ask.
 
 ## Tools
 
@@ -21,6 +21,7 @@ Tool list as returned by `tools/list` on the live endpoint:
 - `get_place_info` — Kamchatka place facts only: what it is, type, coordinates.
 - `get_weather` — Daily weather forecast (Open-Meteo) for a Kamchatka place by name, or for any point by latitude/longitude.
 - `get_volcano_status` — Use when the user asks about Kamchatka volcano activity: KVERT aviation code and KB GS RAS seismicity.
+- `get_flight_board` — Use when the user asks whether a flight at Yelizovo airport (Petropavlovsk-Kamchatsky, PKC, Kamchatka) is delayed or cancelled: a snapshot of the airport board from pkc.aero. No flight number: only delayed and cancelled flights (scope "all": also the current departures and arrivals, capped); with a number: that flight.
 - `search_accommodations` — Use when the user asks about hotels or accommodation in Kamchatka, Russia: stays from platform partners.
 - `search_transfers` — Use when the user asks about Kamchatka transfers: whole-vehicle charters (vakhtovka, minibus, jeep), price per vehicle by destination or hour/day, not per seat.
 - `search_car_rental` — Use when the user wants to rent a car, SUV, 4x4 or minibus in Kamchatka (car rental, car hire): self-drive, price per day, deposit.
@@ -33,7 +34,7 @@ Tool list as returned by `tools/list` on the live endpoint:
 - `search` — Keyword search across Vedar Kamchatka: operator tours, places, stays, routes; returns up to 10 results with id for fetch, title and canonical url.
 - `fetch` — Full text of one Vedar Kamchatka record by id from search (tour, place, stay, route): description, price, program, safety facts, canonical url.
 - `get_request_status` — Kamchatka request status by key from create_lead, create_booking_request, create_stay_request, request_charter, create_car_rental_request, create_trip_request. No client name or phone.
-- `change_request` — Cancel a Kamchatka tour request or move it to another date by its status key, only when the person asks: done at once before the operator answers, sent to the operator as a request after.
+- `change_request` — Cancel or move a Kamchatka tour request by its status key when the person asks; the call changes nothing and returns a Vedar link, and only the person's click on the Vedar page changes the request (at once before the operator answers, as a request to the operator after).
 - `create_lead` — Tour-selection request for Kamchatka when no tour or date is chosen yet; human-confirmed by a manager, no payment.
 - `create_booking_request` — Use when the user wants to book a Kamchatka tour on a date: live availability checked first, human-confirmed by the operator, no payment.
 - `create_stay_request` — Kamchatka stay request: dates and guests go to the owner, human-confirmed by the owner, no payment.
