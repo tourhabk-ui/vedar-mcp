@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "ru.vedarai/mcp",
-  "description": "Kamchatka, Russia travel: tours, hotels, transfers, volcano status, safety; requests, not bookings",
-  "version": "2.10.2",
+  "description": "Kamchatka live: MChS, volcanoes, winter roads, pass closures + local tours. Requests, not bookings",
+  "version": "2.10.3",
   "websiteUrl": "https://vedarai.ru/mcp",
   "repository": { "url": "https://github.com/tourhabk-ui/vedar-mcp", "source": "github" },
   "remotes": [ { "type": "streamable-http", "url": "https://vedarai.ru/api/mcp" } ]
