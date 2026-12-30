@@ -19,7 +19,7 @@
 
 ## 工具
 
-以下为线上接入地址 `tools/list` 返回的 26 个工具：
+以下为线上接入地址 `tools/list` 返回的 27 个工具：
 
 - `get_tours` — 查询堪察加旅游线路：当地旅行社的线路、价格和日期；实时余位请用 get_tour_availability。
 - `get_tour_details` — 单条线路详情：行程安排、费用包含项、装备清单、安全提示。
@@ -28,6 +28,7 @@
 - `get_weather` — 按天天气预报（Open-Meteo），可按堪察加地名或经纬度查询。
 - `get_volcano_status` — 火山活动：KVERT 航空颜色代码及俄罗斯科学院地球物理局（KB GS RAS）地震数据。
 - `get_flight_board` — 叶利佐沃机场（彼得罗巴甫洛夫斯克-堪察加斯基，PKC）航班是否延误或取消：来自 pkc.aero 的机场航班板快照。不带航班号：仅列出延误和取消的航班（scope "all"：同时列出当前出发和到达航班，数量有上限）；带航班号：查询该航班。
+- `get_events` — 按天查询堪察加的体育活动（比赛、公共滑冰、滑雪、体育场馆参观）：来自 sport41.ru 的开放数据，含时间（UTC+12）、地点、是否免费及来源链接。仅限体育活动，不含音乐会和展览。
 - `search_accommodations` — 查询平台合作方的酒店和住宿。
 - `search_transfers` — 包车接送（越野卡车 vakhtovka、中巴、吉普），按目的地或按小时/天整车计价，不按座位。
 - `search_car_rental` — 自驾租车（轿车、SUV、四驱、中巴）：日租价格和押金。
