@@ -22,6 +22,7 @@ Tool list as returned by `tools/list` on the live endpoint:
 - `get_weather` — Daily weather forecast (Open-Meteo) for a Kamchatka place by name, or for any point by latitude/longitude.
 - `get_volcano_status` — Use when the user asks about Kamchatka volcano activity: KVERT aviation code and KB GS RAS seismicity.
 - `get_flight_board` — Use when the user asks whether a flight at Yelizovo airport (Petropavlovsk-Kamchatsky, PKC, Kamchatka) is delayed or cancelled: a snapshot of the airport board from pkc.aero. No flight number: only delayed and cancelled flights (scope "all": also the current departures and arrivals, capped); with a number: that flight.
+- `get_events` — Use when the user asks what is on or what to do in town on given days in Kamchatka: sports events by day (competitions, public skating, skiing, sports venue tours) from the open data of sport41.ru. Time (UTC+12), venue, free or paid, source link. Sports only: no concerts or exhibitions.
 - `search_accommodations` — Use when the user asks about hotels or accommodation in Kamchatka, Russia: stays from platform partners.
 - `search_transfers` — Use when the user asks about Kamchatka transfers: whole-vehicle charters (vakhtovka, minibus, jeep), price per vehicle by destination or hour/day, not per seat.
 - `search_car_rental` — Use when the user wants to rent a car, SUV, 4x4 or minibus in Kamchatka (car rental, car hire): self-drive, price per day, deposit.
